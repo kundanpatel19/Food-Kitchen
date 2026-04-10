@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Kitchen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<div class="logo">🍽️ Food <span>Kitchen</span><p>Delicious Meals Delivered</p></div>
+
+<ul>
+<li onclick="showPage('home')">Home</li>
+<li onclick="showPage('restaurantPage')">Restaurants</li>
+<li onclick="showPage('cartPage')">Cart</li>
+<li onclick="showPage('contactPage')">Contact</li>
+<li id="authBtn" onclick="toggleAuth()">Login</li>
+<li onclick="toggleTheme()">🌙</li>
+</ul>
+</nav>
+
+<div class="container">
+
+<div id="home" class="page">
+
+<div class="top-bar">
+<input id="search" placeholder="🔍 Search food..." oninput="renderFoods()">
+
+<div class="filters">
+<button class="active">All</button>
+<button>Burgers</button>
+<button>Pizza</button>
+<button>Meals</button>
+<button>Desserts</button>
+<button>Drinks</button>
+</div>
+</div>
+
+<div class="grid" id="foodList"></div>
+
+</div>
+<div id="contactPage" class="page hidden">
+
+<h2>📞 Contact Us</h2>
+
+<form onsubmit="sendMessage(event)">
+  <input type="text" id="name" placeholder="Your Name" required>
+  <input type="email" id="email" placeholder="Your Email" required>
+  <textarea id="message" placeholder="Your Message" required></textarea>
+  <button type="submit">Send Message</button>
+</form>
+
+</div>
+
+<div id="restaurantPage" class="page hidden">
+<h2>🍽️ Restaurants</h2>
+<div class="grid" id="restaurantList"></div>
+</div>
+
+<div id="cartPage" class="page hidden">
+<h2>🛒 Your Cart</h2>
+<div id="cartItems"></div>
+<h3>Total: ₹<span id="total">0</span></h3>
+<button onclick="checkout()">Checkout</button>
+<button onclick="clearCart()">Clear Cart</button>
+</div>
+
+<div class="modal hidden" id="modal">
+<div class="modal-content">
+<h2>Enter Delivery Address</h2>
+<input id="address" placeholder="Full Address">
+<button onclick="placeOrder()">Place Order</button>
+</div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
